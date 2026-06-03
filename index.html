@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="نشتري التكييفات القديمة بأعلى سعر فوري – فك ونقل مجاني ودفع كاش">
+    <title>نشتري التكييفات القديمة | أعلى سعر فوري</title>
+    <!-- خطوط أنيقة -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Playfair Display', system-ui, sans-serif;
+            background: #E5EEE4;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 1.5rem;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle at 30% 40%, rgba(210,230,200,0.6), rgba(190,210,180,0.2));
+            backdrop-filter: blur(35px);
+            z-index: -2;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -5%;
+            right: -5%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,250,235,0.5), transparent);
+            z-index: -1;
+        }
+
+        .glass-wrapper {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.38);
+            backdrop-filter: blur(14px);
+            border-radius: 3rem;
+            padding: 1.8rem;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255,255,240,0.7);
+            border: 1px solid rgba(255,255,245,0.5);
+            transition: all 0.3s;
+        }
+
+        /* الشريط العلوي - زر "تواصل معنا" */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(130,150,110,0.2);
+        }
+        .btn-contact {
+            background: linear-gradient(115deg, #25D366, #128C7E);
+            color: white;
+            text-decoration: none;
+            font-weight: 800;
+            padding: 0.85rem 2rem;
+            border-radius: 70px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            transition: 0.3s cubic-bezier(0.2,0.9,0.4,1.1);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+        .btn-contact i { font-size: 1.3rem; }
+        .btn-contact:hover {
+            transform: translateY(-4px);
+            background: linear-gradient(115deg, #20b85a, #0e6b5e);
+            box-shadow: 0 18px 28px rgba(37,211,102,0.25);
+        }
+
+        .breadcrumb-icon {
+            color: #7d9a64;
+            font-weight: 500;
+        }
+
+        /* شبكة البطاقات */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .glass-card {
+            background: rgba(248, 252, 242, 0.4);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            overflow: hidden;
+            transition: all 0.45s cubic-bezier(0.2,0.9,0.4,1.2);
+            border: 1px solid rgba(255,255,245,0.8);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(to bottom, #cbdcc0, #a7bf98);
+            border-radius: 2rem 0 0 2rem;
+            opacity: 0.6;
+        }
+        .glass-card:hover {
+            transform: translateY(-12px);
+            background: rgba(255, 255, 250, 0.65);
+            border-color: #ffffff;
+            box-shadow: 0 28px 45px rgba(0, 0, 0, 0.12);
+        }
+
+        .img-wrap {
+            padding: 1.2rem 1.2rem 0;
+        }
+        .silver-frame {
+            background: linear-gradient(135deg, #e2eadc, #c4d2ba);
+            padding: 3px;
+            border-radius: 1.6rem;
+            transition: 0.25s;
+        }
+        .product-img {
+            border-radius: 1.5rem;
+            overflow: hidden;
+            background: #fffcf5;
+            transition: transform 0.4s;
+        }
+        .product-img img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .glass-card:hover .product-img img {
+            transform: scale(1.04);
+        }
+
+        .card-content {
+            padding: 1.2rem 1.3rem 1.6rem;
+            text-align: center;
+        }
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #344b2c;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.2px;
+        }
+        .product-desc {
+            color: #556b48;
+            font-weight: 500;
+            line-height: 1.5;
+            font-size: 0.88rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        /* مجموعة أزرار (تفاصيل + تواصل معنا) */
+        .button-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+        .btn-details {
+            background: rgba(100, 130, 85, 0.1);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(90, 110, 75, 0.5);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: #3f6032;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.25s;
+            font-size: 0.85rem;
+        }
+        .btn-details i {
+            font-size: 0.85rem;
+            transition: transform 0.2s;
+        }
+        .btn-details:hover {
+            background: #8fac7a;
+            border-color: #6a8c58;
+            color: white;
+            transform: translateY(-2px);
+        }
+        .btn-details:hover i {
+            transform: translateX(-4px);
+        }
+
+        .btn-chat {
+            background: linear-gradient(115deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.25s;
+            text-decoration: none;
+        }
+        .btn-chat i {
+            font-size: 0.85rem;
+        }
+        .btn-chat:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(115deg, #20b85a, #0e6b5e);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* زر بيع الان (أسفل الصفحة) */
+        .sell-area {
+            text-align: center;
+            margin: 2rem 0 1rem;
+        }
+        .btn-sell {
+            background: linear-gradient(115deg, #25D366, #128C7E);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 0.9rem 2.2rem;
+            border-radius: 80px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+        .btn-sell:hover {
+            transform: translateY(-4px);
+            background: linear-gradient(115deg, #20b85a, #0e6b5e);
+        }
+
+        /* مودال */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 35, 25, 0.6);
+            backdrop-filter: blur(12px);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: rgba(255, 255, 245, 0.96);
+            backdrop-filter: blur(20px);
+            border-radius: 2rem;
+            padding: 2rem;
+            max-width: 480px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid #dae3d0;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.2);
+        }
+        .modal-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #3f6032;
+            margin-bottom: 1rem;
+        }
+        .modal-content p {
+            color: #4a5e3e;
+            line-height: 1.5;
+        }
+        .close-modal {
+            position: absolute;
+            top: 18px;
+            left: 22px;
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #7d9c6b;
+            transition: 0.2s;
+        }
+        .close-modal:hover {
+            color: #2f4d2b;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(120, 130, 100, 0.2);
+            font-size: 0.75rem;
+            color: #6b7e5e;
+        }
+
+        @media (max-width: 780px) {
+            body { padding: 0.8rem; }
+            .glass-wrapper { padding: 1rem; }
+            .product-title { font-size: 1.25rem; }
+            .btn-contact, .btn-sell { padding: 0.7rem 1.5rem; font-size: 0.9rem; }
+            .button-group { flex-direction: column; align-items: center; }
+        }
+    </style>
+    <!-- TikTok Pixel Code -->
+    <script>
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+    var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+    ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+      ttq.load('D7SHOFJC77U4TTGIH86G');
+      ttq.page();
+    }(window, document, 'ttq');
+    </script>
+</head>
+<body>
+
+<div class="glass-wrapper">
+    <!-- الشريط العلوي: زر "تواصل معنا" -->
+    <div class="top-bar">
+        <a href="https://wa.me/966593394099?text=مرحباً، أريد الاستفسار عن بيع تكييفي القديم" target="_blank" rel="noopener noreferrer" class="btn-contact">
+            <i class="fab fa-whatsapp"></i> تواصل معنا
+        </a>
+        <div class="breadcrumb-icon"><i class="fas fa-hand-holding-usd"></i> نقدي فوري</div>
+    </div>
+
+    <div class="products-grid">
+        <!-- المنتج 1 (مع زر "تواصل معنا" إضافي بجانب التفاصيل) -->
+        <div class="glass-card">
+            <div class="img-wrap">
+                <div class="silver-frame">
+                    <div class="product-img">
+                        <img src="1.jpeg" alt="تكييف قديم على الحائط" loading="eager">
+                    </div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="product-title">نشتري جميع أنواع التكييفات القديمة</div>
+                <div class="product-desc">سواء شغال أو عطلان، بنشتريه منك فورًا وبأفضل سعر</div>
+                <div class="button-group">
+                    <button class="btn-details" data-name="جميع أنواع التكييفات القديمة" data-desc="نقبل جميع الموديلات: شباك، سبليت، مركزي، حتى التالفة. نقوم بتقييم فوري ونعرض عليك أعلى سعر في السوق.">
+                        <i class="fas fa-info-circle"></i> تفاصيل الخدمة
+                    </button>
+                    <a href="https://wa.me/966593394099?text=مرحباً، أريد الاستفسار عن بيع تكييفي" target="_blank" rel="noopener noreferrer" class="btn-chat">
+                        <i class="fab fa-whatsapp"></i> تواصل معنا
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- المنتج 2 -->
+        <div class="glass-card">
+            <div class="img-wrap">
+                <div class="silver-frame">
+                    <div class="product-img">
+                        <img src="2.png" alt="فني بيفك التكييف" loading="lazy">
+                    </div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="product-title">فك ونقل بدون أي مجهود منك</div>
+                <div class="product-desc">فريق متخصص يجيلك لحد البيت ويقوم بالفك والاستلام بكل أمان</div>
+                <button class="btn-details" data-name="فك ونقل سريع" data-desc="نرسل فنيين مدربين لتفكيك التكييف بما يتناسب مع منزلك، بدون أي تكلفة إضافية – فقط اتصل وأخبرنا المكان.">
+                    <i class="fas fa-info-circle"></i> تفاصيل الخدمة
+                </button>
+            </div>
+        </div>
+
+        <!-- المنتج 3 -->
+        <div class="glass-card">
+            <div class="img-wrap">
+                <div class="silver-frame">
+                    <div class="product-img">
+                        <img src="3.png" alt="دفع كاش فوري" loading="lazy">
+                    </div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="product-title">استلام فوري ودفع كاش 💵</div>
+                <div class="product-desc">بنقيّم التكييف بسرعة وندفعلك فورًا بدون تأخير</div>
+                <button class="btn-details" data-name="دفع نقدي فوري" data-desc="بعد الفحص السريع (حتى لو معطل) يتم دفع المبلغ نقداً بالكامل – دون أي انتظار أو شيكات.">
+                    <i class="fas fa-info-circle"></i> تفاصيل الخدمة
+                </button>
+            </div>
+        </div>
+
+        <!-- المنتج 4 -->
+        <div class="glass-card">
+            <div class="img-wrap">
+                <div class="silver-frame">
+                    <div class="product-img">
+                        <img src="4.jpeg" alt="كل الموديلات والحالات" loading="lazy">
+                    </div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="product-title">نقبل كل الموديلات والحالات</div>
+                <div class="product-desc">سبليت – شباك – قديم – تالف – كله ليه سعر عندنا</div>
+                <button class="btn-details" data-name="كل الموديلات مقبولة" data-desc="لدينا طلب كبير على جميع أنواع التكييفات حتى القديمة جداً. نقدم لك أفضل عائد مادي مهما كانت الحالة.">
+                    <i class="fas fa-info-circle"></i> تفاصيل الخدمة
+                </button>
+            </div>
+        </div>
+
+        <!-- المنتج 5 -->
+        <div class="glass-card">
+            <div class="img-wrap">
+                <div class="silver-frame">
+                    <div class="product-img">
+                        <img src="5.jpeg" alt="عميل سعيد" loading="lazy">
+                    </div>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="product-title">ثقة عملائنا أهم حاجة عندنا</div>
+                <div class="product-desc">خدمة سريعة وتعامل مضمون وآلاف العملاء راضين عن خدمتنا</div>
+                <button class="btn-details" data-name="رضا العملاء أولاً" data-desc="نفخر بثقة آلاف العملاء الذين تعاملوا معنا. خدمة احترافية، دفع نقدي فوري، وفك ونقل مجاني دون أي مفاجآت.">
+                    <i class="fas fa-info-circle"></i> تفاصيل الخدمة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- زر "بيع الان" أسفل المحتوى -->
+    <div class="sell-area">
+        <a href="https://wa.me/966593394099?text=مرحباً، أود بيع تكييفي فوراً" target="_blank" rel="noopener noreferrer" class="btn-sell">
+            <i class="fab fa-whatsapp"></i> بيع الان
+        </a>
+    </div>
+    <div class="footer">
+        <i class="fas fa-clock"></i> تقييم فوري · فك ونقل مجاني · دفع كاش بدون انتظار
+    </div>
+</div>
+
+<!-- مودال التفاصيل (بدون زر عائم) -->
+<div id="detailsModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDescription"></p>
+    </div>
+</div>
+
+<script>
+    const modal = document.getElementById('detailsModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDescription');
+    const closeSpan = document.querySelector('.close-modal');
+
+    function openModal(title, description) {
+        modalTitle.innerText = title;
+        modalDesc.innerText = description;
+        modal.style.display = 'flex';
+    }
+    function closeModal() {
+        modal.style.display = 'none';
+    }
+
+    const detailBtns = document.querySelectorAll('.btn-details');
+    detailBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const name = btn.getAttribute('data-name') || 'تفاصيل العرض';
+            const desc = btn.getAttribute('data-desc') || 'تواصل معنا لمعرفة المزيد عن هذه الخدمة';
+            openModal(name, desc);
+        });
+    });
+
+    if (closeSpan) closeSpan.addEventListener('click', closeModal);
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+
+    // معالجة الصور المفقودة
+    const images = document.querySelectorAll('.product-img img');
+    images.forEach(img => {
+        img.onerror = () => {
+            img.style.background = '#E0E3D4';
+            img.style.objectFit = 'contain';
+            img.style.padding = '15px';
+        };
+    });
+</script>
+</body>
+</html>
